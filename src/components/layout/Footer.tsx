@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom';
 import { Logo } from '../ui/Logo';
+import { motion } from 'framer-motion';
 
 export function Footer() {
   return (
-    <footer className="w-full bg-card border-t border-border/40 py-16 mt-auto font-ui">
+    <motion.footer
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10% 0px" }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as const }}
+      className="w-full bg-card border-t border-border/40 py-16 mt-auto font-ui"
+    >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-border/40">
           
@@ -60,6 +67,6 @@ export function Footer() {
           </span>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

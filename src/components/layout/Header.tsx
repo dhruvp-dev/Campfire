@@ -35,6 +35,15 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Custom event listener to open palette from landing page
+  useEffect(() => {
+    const handleOpenPalette = () => {
+      setIsPaletteOpen(true);
+    };
+    window.addEventListener('open-command-palette', handleOpenPalette);
+    return () => window.removeEventListener('open-command-palette', handleOpenPalette);
+  }, []);
+
   const handleLogout = () => {
     logout();
     setIsMenuOpen(false);
@@ -60,16 +69,16 @@ export function Header() {
 
         {/* Global Navigation Links */}
         <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-          <Link to="/feed?tab=explore" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui">
+          <Link to="/feed?tab=explore" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui nav-link-underline">
             Explore
           </Link>
-          <Link to="/feed?tab=discussions" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui">
+          <Link to="/feed?tab=discussions" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui nav-link-underline">
             Community
           </Link>
-          <Link to="/feed?tab=trending" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui">
+          <Link to="/feed?tab=trending" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui nav-link-underline">
             Trending
           </Link>
-          <Link to="/" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui">
+          <Link to="/" className="focus-ring rounded text-sm font-medium text-muted-foreground hover:text-foreground transition-colors font-ui nav-link-underline">
             About
           </Link>
         </nav>
@@ -78,7 +87,7 @@ export function Header() {
         <div className="hidden md:block">
           <button
             onClick={() => setIsPaletteOpen(true)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border/80 bg-secondary/35 text-xs text-muted-foreground/80 hover:border-border hover:text-muted-foreground transition-all cursor-pointer w-48 font-ui text-left select-none"
+            className="focus-ring flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border/80 bg-secondary/35 text-xs text-muted-foreground/80 hover:border-border hover:text-muted-foreground focus:border-primary/50 focus:shadow-[0_0_0_3px_rgba(230,95,43,0.12)] transition-all cursor-pointer w-48 font-ui text-left select-none outline-none"
           >
             <Search className="w-3.5 h-3.5 text-muted-foreground/60" />
             <span className="flex-1">Search...</span>
@@ -158,7 +167,7 @@ export function Header() {
               </Link>
               <Link 
                 to="/signup" 
-                className="focus-ring px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/95 transition-colors shadow-sm shadow-primary/10"
+                className="focus-ring px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/95 transition-all shadow-sm shadow-primary/10 hover:scale-[1.02] active:scale-[0.98] duration-150"
               >
                 Join
               </Link>

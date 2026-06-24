@@ -79,3 +79,39 @@
                     linear-gradient(90deg, rgba(230, 95, 43, 0.03) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+/* Premium radial gradient mesh background */
+.hero-gradient-noise {
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(230, 95, 43, 0.06) 0%, transparent 60%),
+    radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 20% 50%, rgba(230, 95, 43, 0.02) 0%, transparent 50%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 650px;
+  pointer-events: none;
+  z-index: -10;
+}
+
+/* Navigation link underline micro-interaction */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after {
+  width: 100%;
+}
+
