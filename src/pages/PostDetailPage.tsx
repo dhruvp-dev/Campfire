@@ -15,6 +15,8 @@ import { Button } from '../components/ui/Button';
 import { Textarea } from '../components/ui/Textarea';
 import { useToast } from '../components/ui/Toast';
 import { formatDate } from '../utils';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
 
 export default function PostDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -28,6 +30,9 @@ export default function PostDetailPage() {
   // Find target post
   const post = posts.find((p) => p.id === id);
   const { comments, addComment } = useComments(post?.id || '');
+
+  // Dynamic Page Title
+  useDocumentTitle(post ? `${post.title} | Campfire` : 'Campfire');
 
   // Track page view once when post is resolved
   useEffect(() => {

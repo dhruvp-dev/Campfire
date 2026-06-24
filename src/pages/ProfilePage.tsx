@@ -18,6 +18,8 @@ import { ImageWithSkeleton } from '../components/shared/ImageWithSkeleton';
 import { LikeButton } from '../components/shared/LikeButton';
 import { formatDate, cn } from '../utils';
 import type { Post } from '../types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
 
 export default function ProfilePage() {
   const { username } = useParams<{ username: string }>();
@@ -32,6 +34,9 @@ export default function ProfilePage() {
   const user = users.find(
     (u) => u.username.toLowerCase() === username?.toLowerCase()
   );
+
+  // Dynamic Page Title
+  useDocumentTitle(user ? `${user.name} (@${user.username}) | Campfire` : 'Campfire');
 
   // Edit Profile States
   const [isEditOpen, setIsEditOpen] = useState(false);

@@ -6,6 +6,8 @@ import { Avatar } from '../components/ui/Avatar';
 import { useStore } from '../store/useStore';
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
 
 // Motion Variants
 const containerVariants = {
@@ -45,6 +47,7 @@ const revealVariants = {
 };
 
 export default function LandingPage() {
+  useDocumentTitle('Campfire | Find your people. Share your ideas.');
   const allPosts = useStore((state) => state.posts);
   const users = useStore((state) => state.users);
 

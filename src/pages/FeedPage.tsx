@@ -29,6 +29,8 @@ import { useStore } from '../store/useStore';
 import { Avatar } from '../components/ui/Avatar';
 import { ImageWithSkeleton } from '../components/shared/ImageWithSkeleton';
 import { cn, normalizeTag } from '../utils';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
 
 const PRESET_IMAGES = [
   { label: 'Technology', url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&h=450&q=80' },
@@ -65,6 +67,31 @@ export default function FeedPage() {
     setSelectedTag,
     filteredPosts
   } = useSearch();
+
+  // Dynamic Page Title
+  const pageTitle = useMemo(() => {
+    let titleStr = 'Campfire | Discussions';
+    if (activeTab === 'trending') {
+      titleStr = 'Campfire | Trending Discussions';
+    } else if (activeTab === 'contributors') {
+      titleStr = 'Campfire | Community Builders';
+    } else if (activeTab === 'bookmarks') {
+      titleStr = 'Campfire | Saved Discussions';
+    } else if (activeTab === 'explore') {
+      titleStr = 'Campfire | Explore';
+    }
+
+    if (selectedTag) {
+      const formattedTag = selectedTag.charAt(0).toUpperCase() + selectedTag.slice(1);
+      titleStr += ` - #${formattedTag}`;
+    } else if (query) {
+      titleStr += ` - Search: "${query}"`;
+    }
+
+    return titleStr;
+  }, [activeTab, selectedTag, query]);
+
+  useDocumentTitle(pageTitle);
 
   const [isLoading, setIsLoading] = useState(true);
   const [isCreateOpen, setIsCreateOpen] = useState(false);

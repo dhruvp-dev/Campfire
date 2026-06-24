@@ -8,8 +8,11 @@ import { Textarea } from '../components/ui/Textarea';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card';
 import { useToast } from '../components/ui/Toast';
 import { Logo } from '../components/ui/Logo';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
 
 export default function SignUpPage() {
+  useDocumentTitle('Sign Up | Campfire');
   const { signUp, currentUser } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();

@@ -7,8 +7,11 @@ import { Input } from '../components/ui/Input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card';
 import { useToast } from '../components/ui/Toast';
 import { Logo } from '../components/ui/Logo';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
 
 export default function SignInPage() {
+  useDocumentTitle('Sign In | Campfire');
   const { login, currentUser } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
