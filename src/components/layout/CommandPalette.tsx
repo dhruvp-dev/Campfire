@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, FileText, User as UserIcon, Hash, Command } from 'lucide-react';
@@ -18,6 +18,11 @@ interface SearchItem {
   url: string;
 }
 
+const popularTopics = [
+  'React', 'TypeScript', 'Design Systems', 'AI', 'Product',
+  'Vite', 'Next.js', 'Zustand', 'Performance', 'Engineering', 'Remote'
+];
+
 export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,11 +31,6 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   const posts = useStore((state) => state.posts);
   const users = useStore((state) => state.users);
-
-  const popularTopics = [
-    'React', 'TypeScript', 'Design Systems', 'AI', 'Product',
-    'Vite', 'Next.js', 'Zustand', 'Performance', 'Engineering', 'Remote'
-  ];
 
   // Global key listener for opening Cmd+K
   useEffect(() => {
@@ -106,6 +106,16 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
     return searchItems.slice(0, 10); // Limit to 10 overall search results for premium feel
   }, [query, posts, users]);
 
+  const handleSelectItem = useCallback((item: SearchItem) => {
+    onClose();
+    if (item.type === 'topic') {
+      // Navigate and filter tag
+      navigate(`/feed?topic=${item.title}`);
+    } else {
+      navigate(item.url);
+    }
+  }, [onClose, navigate]);
+
   // Handle arrow key and Enter navigation
   useEffect(() => {
     const handleNavigation = (e: KeyboardEvent) => {
@@ -125,17 +135,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
     window.addEventListener('keydown', handleNavigation);
     return () => window.removeEventListener('keydown', handleNavigation);
-  }, [isOpen, items, selectedIndex]);
-
-  const handleSelectItem = (item: SearchItem) => {
-    onClose();
-    if (item.type === 'topic') {
-      // Navigate and filter tag
-      navigate(`/feed?topic=${item.title}`);
-    } else {
-      navigate(item.url);
-    }
-  };
+  }, [isOpen, items, selectedIndex, handleSelectItem]);
 
   return (
     <AnimatePresence>

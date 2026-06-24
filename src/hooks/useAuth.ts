@@ -9,6 +9,7 @@ export function useAuth() {
   const signUpAction = useStore((state) => state.signUp);
   const logoutAction = useStore((state) => state.logout);
   const toggleFollowUser = useStore((state) => state.toggleFollowUser);
+  const updateProfileAction = useStore((state) => state.updateProfile);
 
   const login = (usernameOrEmail: string) => {
     const success = loginAction(usernameOrEmail);
@@ -41,6 +42,12 @@ export function useAuth() {
 
   const isFollowing = (userId: string) => following.includes(userId);
 
+  const updateProfile = (name: string, role: string, bio: string, avatarUrl?: string) => {
+    if (!currentUser) return;
+    updateProfileAction(currentUser.id, { name, role, bio, avatarUrl });
+    trackEvent('profile_updated', { userId: currentUser.id, name, role });
+  };
+
   return {
     currentUser,
     users,
@@ -50,5 +57,6 @@ export function useAuth() {
     logout,
     followCreator,
     isFollowing,
+    updateProfile,
   };
 }

@@ -27,13 +27,14 @@ export default function PostDetailPage() {
 
   // Find target post
   const post = posts.find((p) => p.id === id);
+  const { comments, addComment } = useComments(post?.id || '');
 
   // Track page view once when post is resolved
   useEffect(() => {
     if (post) {
       trackPostView(post.id);
     }
-  }, [post?.id]);
+  }, [post, trackPostView]);
 
   // Handle missing post
   if (!post) {
@@ -48,7 +49,6 @@ export default function PostDetailPage() {
   }
 
   const author = getPostAuthor(post.authorId);
-  const { comments, addComment } = useComments(post.id);
 
   if (!author) return null;
 

@@ -21,6 +21,7 @@ interface StoreState {
   toggleBookmarkPost: (postId: string) => void;
   addComment: (postId: string, content: string) => void;
   toggleFollowUser: (userId: string) => void;
+  updateProfile: (userId: string, updates: Partial<User>) => void;
 }
 
 export const useStore = create<StoreState>()(
@@ -207,6 +208,22 @@ export const useStore = create<StoreState>()(
 
           return {
             bookmarkedPosts: updatedBookmarkedPosts,
+          };
+        });
+      },
+
+      updateProfile: (userId, updates) => {
+        set((state) => {
+          const updatedUsers = state.users.map((u) =>
+            u.id === userId ? { ...u, ...updates } : u
+          );
+          const updatedCurrentUser =
+            state.currentUser?.id === userId
+              ? { ...state.currentUser, ...updates }
+              : state.currentUser;
+          return {
+            users: updatedUsers,
+            currentUser: updatedCurrentUser,
           };
         });
       },
