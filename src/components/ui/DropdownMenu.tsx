@@ -62,8 +62,8 @@ export function Dropdown({ value, onChange, options, className, label, ariaLabel
       </div>
 
       {isOpen && (
-        <div className="absolute right-0 z-20 mt-1 w-40 origin-top-right rounded-lg bg-card border border-border p-1 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none animate-in fade-in duration-100">
-          <div role="listbox" aria-label={ariaLabel || label || "Select menu"} className="py-1">
+        <div className="absolute right-0 z-20 mt-1.5 w-40 origin-top-right rounded-xl bg-card border border-border/80 p-1.5 shadow-xl shadow-foreground/5 ring-1 ring-foreground/5 focus:outline-none animate-in fade-in slide-in-from-top-1 duration-150">
+          <div role="listbox" aria-label={ariaLabel || label || "Select menu"} className="space-y-0.5">
             {options.map((option) => (
               <button
                 key={option.value}
@@ -74,7 +74,7 @@ export function Dropdown({ value, onChange, options, className, label, ariaLabel
                   setIsOpen(false);
                 }}
                 className={cn(
-                  "flex w-full items-center rounded-md px-3 py-2 text-left text-xs font-semibold select-none cursor-pointer transition-colors duration-100 focus-ring",
+                  "flex w-full items-center rounded-lg px-3 py-2 text-left text-xs font-semibold select-none cursor-pointer transition-all duration-150 focus-ring active:scale-[0.98]",
                   option.value === value
                     ? "bg-secondary text-primary"
                     : "text-foreground hover:bg-secondary/60 hover:text-foreground"

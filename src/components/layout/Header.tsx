@@ -126,33 +126,45 @@ export function Header() {
 
                 {isMenuOpen && (
                   <div 
-                    className="absolute right-0 mt-2 w-48 rounded-xl bg-card border border-border p-1 shadow-lg ring-1 ring-black ring-opacity-5 animate-in fade-in duration-100"
+                    className="absolute right-0 mt-2.5 w-56 rounded-2xl bg-card border border-border/80 p-1.5 shadow-xl shadow-foreground/5 ring-1 ring-foreground/5 animate-in fade-in slide-in-from-top-2 duration-200 z-50 origin-top-right focus:outline-none"
                     role="menu"
                     aria-orientation="vertical"
                   >
-                    <div className="px-3 py-2 border-b border-border/40 mb-1">
-                      <p className="text-xs font-bold text-foreground truncate">{currentUser.name}</p>
-                      <p className="text-[10px] text-muted-foreground truncate">@{currentUser.username}</p>
+                    {/* User Profile Header Card */}
+                    <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-secondary/35 border-b border-border/40 mb-1.5 select-none">
+                      <Avatar 
+                        src={currentUser.avatarUrl} 
+                        alt={currentUser.name} 
+                        className="h-8 w-8 border border-border/60 shadow-sm"
+                        fallback={currentUser.name.slice(0, 2)}
+                      />
+                      <div className="flex flex-col min-w-0">
+                        <p className="text-xs font-bold text-foreground truncate leading-tight font-ui">{currentUser.name}</p>
+                        <p className="text-[10px] text-muted-foreground truncate font-ui mt-0.5">@{currentUser.username}</p>
+                      </div>
                     </div>
                     
-                    <Link
-                      to={`/profile/${currentUser.username}`}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-foreground hover:bg-secondary/60 transition-colors focus-ring"
-                      role="menuitem"
-                    >
-                      <User className="w-3.5 h-3.5 text-muted-foreground" />
-                      My Profile
-                    </Link>
+                    {/* Action Items */}
+                    <div className="space-y-0.5">
+                      <Link
+                        to={`/profile/${currentUser.username}`}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-foreground/90 hover:text-foreground hover:bg-secondary/70 transition-all duration-150 active:scale-[0.98] focus-ring"
+                        role="menuitem"
+                      >
+                        <User className="w-4 h-4 text-muted-foreground/80 transition-colors" />
+                        <span>My Profile</span>
+                      </Link>
 
-                    <button
-                      onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors focus-ring cursor-pointer"
-                      role="menuitem"
-                    >
-                      <LogOut className="w-3.5 h-3.5 text-red-400" />
-                      Sign Out
-                    </button>
+                      <button
+                        onClick={handleLogout}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50/50 transition-all duration-150 active:scale-[0.98] focus-ring cursor-pointer"
+                        role="menuitem"
+                      >
+                        <LogOut className="w-4 h-4 text-rose-400 transition-colors" />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

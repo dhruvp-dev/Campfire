@@ -152,7 +152,11 @@ export default function PostDetailPage() {
           {post.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-4">
               {post.tags.map((tag) => (
-                <TagBadge key={tag} tag={tag} />
+                <TagBadge 
+                  key={tag} 
+                  tag={tag} 
+                  onClick={() => navigate(`/feed?tag=${encodeURIComponent(tag)}`)}
+                />
               ))}
             </div>
           )}

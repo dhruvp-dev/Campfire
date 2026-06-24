@@ -39,6 +39,14 @@ export function PostCard({ post, author, onTagClick }: PostCardProps) {
     navigate(`/post/${post.id}`);
   };
 
+  const handleTagClick = (tag: string) => {
+    if (onTagClick) {
+      onTagClick(tag);
+    } else {
+      navigate(`/feed?tag=${encodeURIComponent(tag)}`);
+    }
+  };
+
   return (
     <motion.article
       onClick={handleCardClick}
@@ -108,7 +116,7 @@ export function PostCard({ post, author, onTagClick }: PostCardProps) {
             <TagBadge
               key={tag}
               tag={tag}
-              onClick={onTagClick ? () => onTagClick(tag) : undefined}
+              onClick={() => handleTagClick(tag)}
             />
           ))}
         </div>

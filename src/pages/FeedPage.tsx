@@ -28,7 +28,7 @@ import { useToast } from '../components/ui/Toast';
 import { useStore } from '../store/useStore';
 import { Avatar } from '../components/ui/Avatar';
 import { ImageWithSkeleton } from '../components/shared/ImageWithSkeleton';
-import { cn } from '../utils';
+import { cn, normalizeTag } from '../utils';
 
 const PRESET_IMAGES = [
   { label: 'Technology', url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&h=450&q=80' },
@@ -56,7 +56,7 @@ export default function FeedPage() {
   // Tab State (url bound)
   const activeTab = searchParams.get('tab') || 'discussions';
   const newPostParam = searchParams.get('new');
-  const topicParam = searchParams.get('topic');
+  const topicParam = searchParams.get('topic') || searchParams.get('tag');
 
   const {
     query,
@@ -89,13 +89,15 @@ export default function FeedPage() {
   // Handle topic url sync
   useEffect(() => {
     if (topicParam) {
-      setSelectedTag(topicParam);
+      setSelectedTag(normalizeTag(topicParam));
       // clear param
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('topic');
+      newParams.delete('tag');
       setSearchParams(newParams);
     }
   }, [topicParam, setSelectedTag, searchParams, setSearchParams]);
+
 
   // Handle URL new discussion sync
   useEffect(() => {
@@ -253,7 +255,7 @@ export default function FeedPage() {
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {popularTags.map((tag) => {
-                const isSelected = selectedTag?.toLowerCase() === tag.toLowerCase();
+                const isSelected = selectedTag !== null && normalizeTag(selectedTag) === normalizeTag(tag);
                 return (
                   <TagBadge
                     key={tag}
@@ -267,7 +269,7 @@ export default function FeedPage() {
                       if (isSelected) {
                         setSelectedTag(null);
                       } else {
-                        setSelectedTag(tag);
+                        setSelectedTag(normalizeTag(tag));
                       }
                     }}
                   />

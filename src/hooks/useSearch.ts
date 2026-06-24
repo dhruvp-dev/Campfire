@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { usePosts } from './usePosts';
 import { useDebounce } from './useDebounce';
 import { trackEvent } from '../utils/analytics';
+import { normalizeTag } from '../utils';
 
 export function useSearch() {
   const { posts, getPostAuthor } = usePosts();
@@ -37,10 +38,12 @@ export function useSearch() {
 
     // Filter by tag selection
     if (selectedTag) {
+      const normalizedSelected = normalizeTag(selectedTag);
       result = result.filter((post) =>
-        post.tags.some((tag) => tag.toLowerCase() === selectedTag.toLowerCase())
+        post.tags.some((tag) => normalizeTag(tag) === normalizedSelected)
       );
     }
+
 
     // Sort posts
     if (sortBy === 'latest') {

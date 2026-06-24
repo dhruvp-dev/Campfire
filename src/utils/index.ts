@@ -39,3 +39,27 @@ export function formatDate(dateString: string): string {
     year: now.getFullYear() !== date.getFullYear() ? 'numeric' : undefined,
   });
 }
+
+export function normalizeTag(tag: string): string {
+  const t = tag.toLowerCase().trim().replace(/^#/, '');
+  switch (t) {
+    case 'design systems':
+    case 'designsystems':
+    case 'design-systems':
+      return 'design';
+    case 'developer experience':
+    case 'developerexperience':
+    case 'developer-experience':
+      return 'dx';
+    case 'remote':
+    case 'remote work':
+    case 'remotework':
+    case 'remote-work':
+      return 'remotework';
+    case 'frontend':
+      return 'engineering';
+    default:
+      return t;
+  }
+}
+
