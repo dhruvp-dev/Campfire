@@ -181,27 +181,6 @@ export default function PostDetailPage() {
               Discussion Thread ({comments.length})
             </h2>
 
-            {/* Comment list */}
-            {comments.length > 0 ? (
-              <div className="border border-border/60 rounded-2xl bg-card/20 px-5">
-                {comments.map((comment) => {
-                  const commentAuthor = getPostAuthor(comment.authorId);
-                  if (!commentAuthor) return null;
-                  return (
-                    <CommentCard
-                      key={comment.id}
-                      comment={comment}
-                      author={commentAuthor}
-                    />
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="text-center py-8 border border-dashed border-border/60 rounded-2xl text-xs text-muted-foreground bg-card/20">
-                No thoughts shared yet. Be the first to join the conversation!
-              </div>
-            )}
-
             {/* Add Comment Input */}
             {currentUser ? (
               <form onSubmit={handleCommentSubmit} className="flex gap-4 items-start pt-2">
@@ -232,6 +211,28 @@ export default function PostDetailPage() {
                 to participate in the discussion thread.
               </div>
             )}
+
+            {/* Comment list */}
+            {comments.length > 0 ? (
+              <div className="border border-border/60 rounded-2xl bg-card/20 px-5">
+                {comments.map((comment) => {
+                  const commentAuthor = getPostAuthor(comment.authorId);
+                  if (!commentAuthor) return null;
+                  return (
+                    <CommentCard
+                      key={comment.id}
+                      comment={comment}
+                      author={commentAuthor}
+                    />
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="text-center py-8 border border-dashed border-border/60 rounded-2xl text-xs text-muted-foreground bg-card/20">
+                No thoughts shared yet. Be the first to join the conversation!
+              </div>
+            )}
+
           </div>
         </article>
 

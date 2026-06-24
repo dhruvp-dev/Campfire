@@ -33,6 +33,11 @@
     --ring: 16 80% 54%;            /* Campfire orange */
 
     --radius: 0.75rem;             /* 12px for modern look */
+
+    --font-marketing: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-marketing-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-ui: "Geist", system-ui, -apple-system, sans-serif;
+    --font-content: "Inter", system-ui, -apple-system, sans-serif;
   }
 }
 
@@ -42,10 +47,10 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-ui);
   }
-  h1, h2, h3, h4, h5, h6, .font-heading, .font-ui, button, input, select, textarea, nav, a, button *, span, p, div, article, .font-body {
-    font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+    font-family: var(--font-ui);
   }
 }
 
@@ -114,4 +119,25 @@
 .nav-link-underline:hover::after {
   width: 100%;
 }
+
+/* Custom class mappings to ensure exact overrides */
+.font-marketing {
+  font-family: var(--font-marketing) !important;
+}
+.font-marketing-text {
+  font-family: var(--font-marketing-text) !important;
+}
+.font-ui {
+  font-family: var(--font-ui) !important;
+}
+.font-content {
+  font-family: var(--font-content) !important;
+}
+.font-body {
+  font-family: var(--font-content) !important;
+}
+.font-heading {
+  font-family: var(--font-ui) !important;
+}
+
 

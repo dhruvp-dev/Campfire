@@ -1,9 +1,20 @@
-import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ToastProvider } from './components/ui/Toast';
 import { Logo } from './components/ui/Logo';
+
+// Scroll to top helper component on route navigation
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 // Lazy loading route-based pages
 const LandingPage = lazy(() => import('./pages/LandingPage'));
@@ -28,6 +39,7 @@ function PageFallback() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ToastProvider>
         <div className="flex flex-col min-h-screen bg-background text-foreground font-sans antialiased selection:bg-primary/10 selection:text-primary">
           

@@ -13,6 +13,14 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        marketing: ['var(--font-marketing)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        'marketing-text': ['var(--font-marketing-text)', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        ui: ['var(--font-ui)', 'sans-serif'],
+        content: ['var(--font-content)', 'sans-serif'],
+        body: ['var(--font-content)', 'sans-serif'],
+        heading: ['var(--font-ui)', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

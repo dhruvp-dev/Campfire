@@ -62,8 +62,16 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} Campfire Inc. All rights reserved.
           </span>
-          <span className="font-medium">
-            Built with React, TypeScript, Zustand and shadcn/ui.
+          <span className="font-medium flex items-center gap-1 flex-wrap justify-center sm:justify-end">
+            Hand-crafted by{' '}
+            <a 
+              href="https://dhruvp.tech" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-foreground font-bold hover:text-primary transition-colors underline decoration-primary/30 decoration-2 underline-offset-2"
+            >
+              Dhruv
+            </a>
           </span>
         </div>
       </div>
