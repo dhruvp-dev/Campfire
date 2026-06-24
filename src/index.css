@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --background: 40 20% 98.5%;    /* FCFBF9 warm white */
+    --foreground: 60 6% 9%;        /* 181816 charcoal-brown */
+
+    --card: 0 0% 100%;             /* FFFFFF pure white */
+    --card-foreground: 60 6% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 60 6% 9%;
+
+    --primary: 16 80% 54%;          /* E65F2B campfire orange */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 18% 95%;       /* F5F2EE warm light grey */
+    --secondary-foreground: 60 6% 9%;
+
+    --muted: 40 12% 93%;           /* EBE7E0 */
+    --muted-foreground: 38 8% 42%;  /* 706B64 warm-grey */
+
+    --accent: 40 16% 96.5%;        /* F8F6F2 */
+    --accent-foreground: 60 6% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 36 18% 91%;          /* F1ECE5 */
+    --input: 36 18% 91%;
+    --ring: 16 80% 54%;            /* Campfire orange */
+
+    --radius: 0.75rem;             /* 12px for modern look */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* Focus styles for keyboard accessibility */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+}
+
+/* Grid background decorative utilities */
+.grid-bg {
+  background-image: linear-gradient(rgba(230, 95, 43, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(230, 95, 43, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
