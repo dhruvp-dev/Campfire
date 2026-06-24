@@ -26,8 +26,9 @@ export function LikeButton({ isLiked, likesCount, onLike, className }: LikeButto
       aria-label={isLiked ? `Unlike post. Total likes: ${likesCount}` : `Like post. Total likes: ${likesCount}`}
     >
       <motion.div
-        animate={isLiked ? { scale: [1, 1.25, 0.95, 1.1, 1] } : { scale: 1 }}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
+        whileTap={{ scale: 0.82 }}
+        animate={isLiked ? { scale: [1, 1.25, 0.95, 1.05, 1] } : { scale: 1 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
         className="shrink-0"
       >
         <Heart

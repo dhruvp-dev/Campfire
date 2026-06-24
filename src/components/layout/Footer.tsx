@@ -3,32 +3,61 @@ import { Logo } from '../ui/Logo';
 
 export function Footer() {
   return (
-    <footer className="w-full bg-card border-t border-border/40 py-12 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo and Brand */}
-          <div className="flex items-center select-none">
-            <Logo variant="full" size="sm" />
-            <span className="text-xs text-muted-foreground ml-4">
-              © {new Date().getFullYear()} Campfire Inc.
-            </span>
+    <footer className="w-full bg-card border-t border-border/40 py-16 mt-auto font-ui">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-border/40">
+          
+          {/* Brand Col */}
+          <div className="md:col-span-6 flex flex-col items-start gap-4">
+            <Logo variant="full" size="md" className="group" />
+            <p className="text-xs sm:text-sm text-muted-foreground/80 max-w-sm leading-relaxed">
+              Thoughtful discussions for people building software. Share deep-dives, gather inputs, and connect with builders.
+            </p>
           </div>
 
-          {/* Nav Links */}
-          <div className="flex items-center gap-8" aria-label="Footer Navigation">
-            <Link to="/" className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
-              About
-            </Link>
-            <Link to="/feed" className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
-              Community
-            </Link>
-            <a href="#privacy" className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
-              Privacy
-            </a>
-            <a href="#contact" className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
-              Contact
-            </a>
+          {/* Nav links Col */}
+          <div className="md:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6">
+            <div className="flex flex-col gap-3">
+              <span className="text-[10px] font-bold text-foreground/80 tracking-widest uppercase select-none">Explore</span>
+              <Link to="/feed?tab=explore" className="text-xs text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
+                Feed Explorer
+              </Link>
+              <Link to="/feed?tab=trending" className="text-xs text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
+                Trending Discussions
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <span className="text-[10px] font-bold text-foreground/80 tracking-widest uppercase select-none">Community</span>
+              <Link to="/feed?tab=contributors" className="text-xs text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
+                Contributors
+              </Link>
+              <Link to="/feed?tab=discussions" className="text-xs text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
+                Discussions
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <span className="text-[10px] font-bold text-foreground/80 tracking-widest uppercase select-none">Campfire</span>
+              <Link to="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
+                About
+              </Link>
+              <a href="#privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors focus-ring rounded">
+                Privacy Policy
+              </a>
+            </div>
           </div>
+
+        </div>
+
+        {/* Bottom Metadata Credit stack */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-[11px] text-muted-foreground">
+          <span>
+            © {new Date().getFullYear()} Campfire Inc. All rights reserved.
+          </span>
+          <span className="font-medium">
+            Built with React, TypeScript, Zustand and shadcn/ui.
+          </span>
         </div>
       </div>
     </footer>
