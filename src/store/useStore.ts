@@ -10,6 +10,7 @@ interface StoreState {
   comments: Comment[];
   following: string[]; // List of userIds followed by current user
   likedPosts: Record<string, boolean>; // Key: "userId_postId", Value: true/false
+  bookmarkedPosts: Record<string, boolean>; // Key: "userId_postId", Value: true/false
   
   // Actions
   login: (usernameOrEmail: string) => boolean;
@@ -17,6 +18,7 @@ interface StoreState {
   logout: () => void;
   createPost: (title: string, content: string, tags: string[], imageUrl?: string) => void;
   likePost: (postId: string) => void;
+  toggleBookmarkPost: (postId: string) => void;
   addComment: (postId: string, content: string) => void;
   toggleFollowUser: (userId: string) => void;
 }
@@ -32,6 +34,9 @@ export const useStore = create<StoreState>()(
       likedPosts: {
         'user_4_post_1': true,
         'user_4_post_2': true,
+      },
+      bookmarkedPosts: {
+        'user_4_post_1': true,
       },
 
       login: (usernameOrEmail) => {
@@ -184,6 +189,24 @@ export const useStore = create<StoreState>()(
           return {
             following: updatedFollowing,
             users: updatedUsers,
+          };
+        });
+      },
+
+      toggleBookmarkPost: (postId) => {
+        set((state) => {
+          if (!state.currentUser) return state;
+          const userId = state.currentUser.id;
+          const bookmarkKey = `${userId}_${postId}`;
+          const isBookmarked = !!state.bookmarkedPosts?.[bookmarkKey];
+
+          const updatedBookmarkedPosts = {
+            ...(state.bookmarkedPosts || {}),
+            [bookmarkKey]: !isBookmarked,
+          };
+
+          return {
+            bookmarkedPosts: updatedBookmarkedPosts,
           };
         });
       },

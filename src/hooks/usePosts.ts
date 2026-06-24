@@ -6,8 +6,10 @@ export function usePosts() {
   const users = useStore((state) => state.users);
   const currentUser = useStore((state) => state.currentUser);
   const likedPosts = useStore((state) => state.likedPosts);
+  const bookmarkedPosts = useStore((state) => state.bookmarkedPosts);
   const createPostAction = useStore((state) => state.createPost);
   const likePostAction = useStore((state) => state.likePost);
+  const toggleBookmarkPostAction = useStore((state) => state.toggleBookmarkPost);
 
   const getPostAuthor = (authorId: string) => {
     return users.find((u) => u.id === authorId);
@@ -34,6 +36,22 @@ export function usePosts() {
     return !!likedPosts[`${currentUser.id}_${postId}`];
   };
 
+  const isPostBookmarked = (postId: string) => {
+    if (!currentUser) return false;
+    return !!bookmarkedPosts?.[`${currentUser.id}_${postId}`];
+  };
+
+  const toggleBookmarkPost = (postId: string) => {
+    toggleBookmarkPostAction(postId);
+    const bookmarkKey = currentUser ? `${currentUser.id}_${postId}` : '';
+    const isCurrentlyBookmarked = !!bookmarkedPosts?.[bookmarkKey];
+    trackEvent('post_bookmarked', {
+      postId,
+      userId: currentUser?.id,
+      action: isCurrentlyBookmarked ? 'unbookmark' : 'bookmark',
+    });
+  };
+
   const trackPostView = (postId: string) => {
     trackEvent('post_viewed', { postId, userId: currentUser?.id });
   };
@@ -44,6 +62,8 @@ export function usePosts() {
     createPost,
     likePost,
     isPostLiked,
+    isPostBookmarked,
+    toggleBookmarkPost,
     trackPostView,
   };
 }
